@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Admin</title>
+  
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  
+  <!-- Bootstrap JS -->
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Styles -->
+  <style>
+    .row.content {height: 550px}
+    .sidenav {
+      background-color: #f1f1f1;
+      height: 100%;
+    }
+    @media screen and (max-width: 767px) {
+      .row.content {height: auto;}
+    }
+    .card {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+    }
+    .card h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-inverse visible-xs">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>                        
+      </button>
+      <a class="navbar-brand" href="#">Logo</a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="nav navbar-nav">
+        <li class="active"><a href="#">Dashboard</a></li>
+        <li><a href="#">Age</a></li>
+        <li><a href="#">Gender</a></li>
+        <li><a href="#">Geo</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container-fluid">
+  <div class="row content">
+    
+    <!-- Side Navigation -->
+    <div class="col-sm-3 sidenav hidden-xs" style="height: 68.5%;">
+      <h2>Logo</h2>
+      <ul class="nav nav-pills nav-stacked">
+        <li class="active"><a href="{% url 'admin_home' %}">Dashboard</a></li>
+        <li><a href="{% url 'admin_flights' %}">Quản lý chuyến bay</a></li>
+        <li><a href="{% url 'admin_airports' %}">Quản lý sân bay</a></li>
+        <li><a href="{% url 'admin_airlines' %}">Quản lý hãng hàng không</a></li>
+        <li><a href="{% url 'admin_contents' %}">Quản lý bài viết</a></li>
+        <li><a href="{% url 'admin_ticket' %}">Quản lý vé</a></li>
+        <li><a href="{% url 'statistics_report' %}">Thống kê</a></li>
+      </ul>
+    </div>
+
+    <!-- Main content -->
+    <div class="col-sm-9">
+      <h2>Dashboard quản trị</h2>
+
+      <div class="row">
+        <div class="col-sm-4">
+          <div class="card text-center">
+            <h3>{{ total_flights }}</h3>
+            <p>Tổng chuyến bay</p>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="card text-center">
+            <h3>{{ total_tickets }}</h3>
+            <p>Tổng số vé</p>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="card text-center">
+            <h3>{{ total_revenue|floatformat:0 }} VNĐ</h3>
+            <p>Tổng doanh thu</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-sm-6">
+          <div class="card">
+            <h4>Top 5 hãng có doanh thu cao nhất</h4>
+            <ul>
+              {% for item in top_airlines %}
+                <li>{{ item.airline }}: {{ item.total_revenue|floatformat:0 }} VNĐ</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="card">
+            <h4>Doanh thu theo ngày</h4>
+            <canvas id="revenueChart" width="400" height="300"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    
+  </div> <!-- End of Row Content -->
+</div> <!-- End of Container Fluid -->
+<script>
+  const revenueData = {
+    labels: [{% for item in daily_revenue %}"{{ item.date }}"{% if not forloop.last %}, {% endif %}{% endfor %}],
+    datasets: [{
+      label: 'Doanh thu',
+      data: [{% for item in daily_revenue %}{{ item.total_revenue }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+      backgroundColor: 'rgba(60, 141, 188, 0.5)',
+      borderColor: 'rgba(60, 141, 188, 1)',
+      borderWidth: 1
+    }]
+  };
+
+  const config = {
+    type: 'bar',
+    data: revenueData,
+    options: {
+      responsive: true,
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  };
+
+  new Chart(document.getElementById('revenueChart'), config);
+</script>
+</body>
+</html>
+
+
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .card {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+    }
+    .card h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container-fluid">
+  <div class="row content">
+    <!-- Sidebar -->
+    <div class="col-sm-3 sidenav hidden-xs">
+      <h2>Logo</h2>
+      <ul class="nav nav-pills nav-stacked">
+        <li class="active"><a href="{% url 'admin_home' %}">Dashboard</a></li>
+        <li><a href="{% url 'admin_flights' %}">Quản lý chuyến bay</a></li>
+        <li><a href="{% url 'admin_airports' %}">Quản lý sân bay</a></li>
+        <li><a href="{% url 'admin_airlines' %}">Quản lý hãng hàng không</a></li>
+        <li><a href="{% url 'admin_contents' %}">Quản lý bài viết</a></li>
+        <li><a href="{% url 'admin_ticket' %}">Quản lý vé</a></li>
+        <li><a href="{% url 'statistics_report' %}">Thống kê</a></li>
+      </ul>
+    </div>
+    <br>
+
+    <!-- Main content -->
+    <div class="col-sm-9">
+      <h2>Dashboard quản trị</h2>
+
+      <div class="row">
+        <div class="col-sm-4">
+          <div class="card text-center">
+            <h3>{{ total_flights }}</h3>
+            <p>Tổng chuyến bay</p>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="card text-center">
+            <h3>{{ total_tickets }}</h3>
+            <p>Tổng số vé</p>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="card text-center">
+            <h3>{{ total_revenue|floatformat:0 }} VNĐ</h3>
+            <p>Tổng doanh thu</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-sm-6">
+          <div class="card">
+            <h4>Top 5 hãng có doanh thu cao nhất</h4>
+            <ul>
+              {% for item in top_airlines %}
+                <li>{{ item.airline }}: {{ item.total_revenue|floatformat:0 }} VNĐ</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="card">
+            <h4>Doanh thu theo ngày</h4>
+            <canvas id="revenueChart" width="400" height="300"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const revenueData = {
+    labels: [{% for item in daily_revenue %}"{{ item.date }}"{% if not forloop.last %}, {% endif %}{% endfor %}],
+    datasets: [{
+      label: 'Doanh thu',
+      data: [{% for item in daily_revenue %}{{ item.total_revenue }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+      backgroundColor: 'rgba(60, 141, 188, 0.5)',
+      borderColor: 'rgba(60, 141, 188, 1)',
+      borderWidth: 1
+    }]
+  };
+
+  const config = {
+    type: 'bar',
+    data: revenueData,
+    options: {
+      responsive: true,
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  };
+
+  new Chart(document.getElementById('revenueChart'), config);
+</script>
+
+</body>
+</html> {% endcomment %}

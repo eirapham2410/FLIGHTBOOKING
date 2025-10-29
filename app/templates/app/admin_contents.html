@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Admin Contents</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <style>
+    .row.content {height: 550px}
+    .sidenav {
+      background-color: #f1f1f1;
+      height: 100%;
+    }
+    @media screen and (max-width: 767px) {
+      .row.content {height: auto;}
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-inverse visible-xs">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>                        
+      </button>
+      <a class="navbar-brand" href="#">Logo</a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="nav navbar-nav">
+        <li class="active"><a href="#">Dashboard</a></li>
+        <li><a href="#">Age</a></li>
+        <li><a href="#">Gender</a></li>
+        <li><a href="#">Geo</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid">
+  <div class="row content">
+    <div class="col-sm-3 sidenav hidden-xs" style="height: 68.5%;">
+      <h2>Logo</h2>
+      <ul class="nav nav-pills nav-stacked">
+        <li><a href="{% url 'admin_home' %}">Dashboard</a></li>
+        <li><a href="{% url 'admin_flights' %}">Quản lý chuyến bay</a></li>
+        <li><a href="{% url 'admin_airports' %}">Quản lý sân bay</a></li>
+        <li><a href="{% url 'admin_airlines' %}">Quản lý hãng hàng không</a></li>
+        <li class="active"><a href="{% url 'admin_contents' %}">Quản lý bài viết</a></li>
+        <li><a href="{% url 'admin_ticket' %}">Quản lý vé</a></li>
+        <li><a href="{% url 'statistics_report' %}">Thống kê</a></li>
+      </ul><br>
+    </div>
+    <br>
+    
+    <div class="col-sm-9">
+      <h3>Quản lý Bài Viết</h3>
+      
+      <!-- Form tìm kiếm -->
+      <form method="GET" action="{% url 'admin_contents' %}" class="form-inline">
+        <div class="form-group">
+          <label for="search_query">Tìm kiếm:</label>
+          <input type="text" class="form-control" id="search_query" name="search_query" placeholder="Nhập từ khóa" value="{{ request.GET.search_query }}">
+        </div>
+        <button type="submit" class="btn btn-default">Tìm kiếm</button>
+      </form>
+      <br>
+
+      <button type="button" class="btn btn-info" data-toggle="modal" data-target="#myModal">Thêm mới</button>
+
+      <!-- Modal Form -->
+      <div class="modal fade" id="myModal" role="dialog">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <form action="{% url 'add_content' %}" method="POST" enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Thêm bài viết</h4>
+              </div>
+              <div class="modal-body">
+                <div class="form-group">
+                  <label for="tieude">Tên tiêu đề:</label>
+                  <input type="text" class="form-control" id="tieude" name="tieude" required>
+                </div>
+                <div class="form-group">
+                  <label for="noidung">Nội dung:</label>
+                  <textarea class="form-control" rows="5" id="noidung" name="noidung" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="hinhanh">Hình ảnh:</label>
+                  <input type="file" class="form-control" id="hinhanh" name="hinhanh" required>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Thêm</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Đóng</button>
+              </div>
+            </form> 
+          </div>
+        </div>
+      </div>
+
+      <!-- Table displaying the contents -->
+      <table class="table table-hover table-bordered">
+        <thead>
+          <tr>
+            <th>Tiêu đề</th>
+            <th>Nội dung</th>
+            <th>Hình ảnh</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for content in contents %}
+          <tr>
+            <td>{{ content.title }}</td>
+            <td>{{ content.content|truncatechars:200 }}</td>
+            <td><img src="{{ content.image.url }}" alt="{{ content.title }}" width="100"></td>
+            <td>
+              <a class="btn btn-warning btn-sm" href="{% url 'edit_content' content.id %}">Sửa</a>
+              <form action="{% url 'delete_content' content.id %}" method="POST" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4">Không có bài viết nào.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

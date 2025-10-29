@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý Vé</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <style>
+    .row.content {
+      min-height: 550px;
+    }
+    .sidenav {
+      background-color: #f1f1f1;
+      height: 100%;
+    }
+    @media screen and (max-width: 767px) {
+      .row.content {
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-inverse visible-xs">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>                        
+      </button>
+      <a class="navbar-brand" href="#">Logo</a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="nav navbar-nav">
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Quản lý chuyến bay</a></li>
+        <li><a href="#">Quản lý sân bay</a></li>
+        <li><a href="#">Quản lý hãng hàng không</a></li>
+        <li><a href="#">Quản lý bài viết</a></li>
+        <li class="active"><a href="#">Quản lý vé</a></li>
+        <li><a href="#">Thống kê</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid">
+  <div class="row content">
+    <div class="col-sm-3 sidenav hidden-xs">
+      <h2>Logo</h2>
+      <ul class="nav nav-pills nav-stacked">
+        <li><a href="{% url 'admin_home' %}">Dashboard</a></li>
+        <li><a href="{% url 'admin_flights' %}">Quản lý chuyến bay</a></li>
+        <li><a href="{% url 'admin_airports' %}">Quản lý sân bay</a></li>
+        <li><a href="{% url 'admin_airlines' %}">Quản lý hãng hàng không</a></li>
+        <li><a href="{% url 'admin_contents' %}">Quản lý bài viết</a></li>
+        <li class="active"><a href="{% url 'admin_ticket' %}">Quản lý vé</a></li>
+        <li><a href="{% url 'statistics_report' %}">Thống kê</a></li>
+      </ul><br>
+    </div>
+    <br>
+    
+    <div class="col-sm-9">
+      <h3>Quản lý Vé</h3>
+      <!-- Form tìm kiếm đơn giản -->
+      <form method="GET" action="{% url 'admin_ticket' %}" class="form-inline">
+        <div class="form-group">
+          <label for="search_query">Tìm kiếm:</label>
+          <input type="text" class="form-control" id="search_query" name="search_query" placeholder="Nhập từ khóa" value="{{ request.GET.search_query }}">
+        </div>
+        <button type="submit" class="btn btn-default">Tìm kiếm</button>
+      </form>
+      <br>
+      
+      <table class="table table-hover table-bordered">
+        <thead>
+          <tr>
+            <th>Tên hành khách</th>
+            <th>Chuyến bay</th>
+            <th>Hãng hàng không</th>
+            <th>Số ghế</th>
+            <th>Giá</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for orderticket in tickets %}
+            <tr>
+              <td>{{ orderticket.customer_name }}</td>
+              <td>{{ orderticket.flight.departure }} đến {{ orderticket.flight.destination }}</td>
+              <td>{{ orderticket.airline }}</td>
+              <td>{{ orderticket.seat.seat_number }}</td>
+              <td>{{ orderticket.price|floatformat:0 }} VNĐ</td>
+              <td>
+                {% if orderticket.payment_status == 'paid' %}
+                  <span class="label label-success">Đã thanh toán</span>
+                {% else %}
+                  <span class="label label-warning">Chưa thanh toán</span>
+                {% endif %}
+              </td>
+              <td>
+                <a class="btn btn-warning btn-sm" href="{% url 'edit_ticket' orderticket.id %}">Sửa</a>
+                <form action="{% url 'delete_ticket' orderticket.id %}" method="POST" style="display: inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="6">Không có vé nào.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

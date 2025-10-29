@@ -1,0 +1,24 @@
+{% extends "app/base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Xóa Bài viết</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+<body>
+<div class="container">
+  <h2>Xóa Bài viết</h2>
+  <p>Bạn có chắc chắn muốn xóa bài viết: "{{ content.title }}"?</p>
+  <form action="{% url 'delete_content' content.id %}" method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a href="{% url 'admin_contents' %}" class="btn btn-default">Hủy</a>
+  </form>
+</div>
+</body>
+</html>

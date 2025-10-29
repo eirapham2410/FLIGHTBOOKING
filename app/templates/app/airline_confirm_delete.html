@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xóa Hãng Hàng Không</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Bạn có chắc chắn muốn xóa hãng hàng không này?</h2>
+    <p><strong>{{ airline.airline_name }}</strong></p>
+    <form action="" method="POST">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Xóa</button>
+      <a href="{% url 'admin_airlines' %}" class="btn btn-default">Hủy</a>
+    </form>
+  </div>
+</body>
+</html>

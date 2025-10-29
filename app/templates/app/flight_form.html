@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if flight %}Chỉnh sửa{% else %}Thêm{% endif %} Chuyến Bay</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container">
+    <h2>{% if flight %}Chỉnh sửa{% else %}Thêm{% endif %} Chuyến Bay</h2>
+    
+    <form action="{% if flight %}{% url 'edit_flight' flight.id %}{% else %}{% url 'add_flight' %}{% endif %}" method="POST">
+      {% csrf_token %}
+      
+      <!-- Ngày đi -->
+      <div class="form-group">
+        <label for="date_of_department">Ngày đi:</label>
+        <input type="datetime-local" class="form-control" id="date_of_department" name="date_of_department" 
+               value="{{ flight.date_of_department|date:'Y-m-d\TH:i' }}" required>
+      </div>
+
+      <!-- Điểm khởi hành -->
+      <div class="form-group">
+        <label for="departure">Từ:</label>
+        <input type="text" class="form-control" id="departure" name="departure" 
+               value="{{ flight.departure }}" required>
+      </div>
+
+      <!-- Điểm đến -->
+      <div class="form-group">
+        <label for="destination">Đến:</label>
+        <input type="text" class="form-control" id="destination" name="destination" 
+               value="{{ flight.destination }}" required>
+      </div>
+
+      <!-- Hãng hàng không -->
+      <div class="form-group">
+        <label for="airline">Hãng bay:</label>
+        <input type="text" class="form-control" id="airline" name="airline" 
+               value="{{ flight.airline }}" required>
+      </div>
+
+      <!-- Số ghế hạng thương gia -->
+      <div class="form-group">
+        <label for="business_seat_count">Số ghế thương gia:</label>
+        <input type="number" class="form-control" id="business_seat_count" name="business_seat_count" 
+               value="{{ flight.business_seat_count }}" required>
+      </div>
+
+      <!-- Số ghế hạng phổ thông -->
+      <div class="form-group">
+        <label for="economy_seat_count">Số ghế hạng phổ thông:</label>
+        <input type="number" class="form-control" id="economy_seat_count" name="economy_seat_count" 
+               value="{{ flight.economy_seat_count }}" required>
+      </div>
+
+      <!-- Giá vé -->
+      <div class="form-group">
+        <label for="price">Giá:</label>
+        <input type="number" class="form-control" id="price" name="price" step="1000" 
+               value="{{ flight.price|floatformat:0 }}" required>
+      </div>
+
+      <!-- Nút Lưu -->
+      <button type="submit" class="btn btn-success">Lưu</button>
+      <a href="{% url 'admin_flights' %}" class="btn btn-default">Hủy</a>
+
+    </form>
+  </div>
+</body>
+</html>

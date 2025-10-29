@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt vé</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+<body>
+  
+<div class="container">
+    <h2>Đặt vé</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="flight_id">Chọn chuyến bay:</label>
+            <select class="form-control" id="flight_id" name="flight_id" required>
+                {% for flight in flights %}
+                <option value="{{ flight.id }}" {% if selected_flight and selected_flight.id == flight.id %}selected{% endif %}>
+                    {{ flight.departure }} đến {{ flight.destination }} ({{ flight.date_of_department }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <!-- Thêm trường passenger_count -->
+        <input type="hidden" name="passenger_count" id="passenger_count" value="1">
+        <div id="passenger-forms"></div>
+        <button type="submit" class="btn btn-primary">Đặt vé</button>
+    </form>
+    {% comment %} {% if messages %}
+    <div class="alert alert-success">
+        {% for message in messages %}
+            {{ message }}
+        {% endfor %}
+    </div>
+    {% endif %} {% endcomment %}
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        let serverPassengerCount = {{ passenger_count|default:1|add:0 }};
+        let passengerCount = localStorage.getItem("passenger_count");
+
+        if (passengerCount) {
+            passengerCount = parseInt(passengerCount);
+            localStorage.removeItem("passenger_count");
+        } else {
+            passengerCount = serverPassengerCount;
+        }
+
+        document.getElementById("passenger_count").value = passengerCount;
+
+        let container = document.querySelector('#passenger-forms');
+        for (let i = 0; i < passengerCount; i++) {
+            let formHTML = `
+                <h3>Thông tin hành khách ${i + 1}</h3>
+                <div class="form-group">
+                    <label for="customer_name_${i}">Tên khách hàng:</label>
+                    <input type="text" class="form-control" id="customer_name_${i}" name="customer_name_${i}" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer_email_${i}">Email:</label>
+                    <input type="email" class="form-control" id="customer_email_${i}" name="customer_email_${i}" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer_phone_${i}">Số điện thoại:</label>
+                    <input type="text" class="form-control" id="customer_phone_${i}" name="customer_phone_${i}" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer_birthday_${i}">Ngày sinh:</label>
+                    <input type="date" class="form-control" id="customer_birthday_${i}" name="customer_birthday_${i}" required>
+                </div>
+                <div class="form-group">
+                    <label for="seat_class_${i}">Chọn hạng ghế:</label>
+                    <select class="form-control" id="seat_class_${i}" name="seat_class_${i}" required>
+                        <option value="economy">Hạng thường</option>
+                        <option value="business">Hạng thương gia</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Số ghế:</label>
+                    <input type="text" class="form-control" value="Ghế sẽ được chọn tự động" disabled>
+                </div>
+                <hr>
+            `;
+            container.insertAdjacentHTML('beforeend', formHTML);
+        }
+    });
+</script>
+
+</body>
+</html>

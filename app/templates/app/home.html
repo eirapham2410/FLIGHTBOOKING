@@ -1,0 +1,64 @@
+{% extends "app/base.html" %}
+{% load static %}
+
+{% block main_content %}
+<div class="w3-content" style="max-width:1100px;">
+
+    
+    <div class="w3-container w3-margin-top">
+        <h3>Bạn có thể tham khảo một số địa điểm dưới đây! </h3>
+
+    </div>
+    <div class="w3-row-padding w3-text-white w3-large">
+        {% for content in contents %}
+        <div class="w3-half w3-margin-bottom">
+            <div class="w3-display-container">
+                <img src="{{ content.image.url }}" alt="{{ content.title }}" style="width:100%">
+                <span class="w3-display-bottomleft w3-padding">{{ content.title }}</span>
+            </div>
+            <a href="#content{{ content.id }}" class="btn" data-toggle="collapse">Chi tiết</a>
+            <div id="content{{ content.id }}" class="collapse w3-text-black">
+                {{ content.content }}
+            </div>
+        </div>
+        {% endfor %}
+
+        
+    </div>
+
+    <!-- Explore Nature -->
+    
+
+    <!-- Newsletter -->
+    {% comment %} <div class="w3-container">
+        <div class="w3-panel w3-padding-16 w3-black w3-opacity w3-card w3-hover-opacity-off">
+            <h2>Xem ngay ưu đãi tốt nhất!</h2>
+            <p>Hãy là người đầu tiên biết tin! Đăng ký nhận bản tin.</p>
+            <label>E-mail</label>
+            <input class="w3-input w3-border" type="text" placeholder="Điền địa chỉ Email của bạn">
+            <button type="button" class="w3-button w3-red w3-margin-top">Đăng Ký </button>
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="w3-container">
+        <h2>Người liên hệ</h2>
+        <p>Hãy để chúng tôi đặt vé cho chuyến du lịch tiếp theo của bạn!</p>
+        <i class="fa fa-map-marker" style="width:30px"></i> Hà Nội, VN<br>
+        <i class="fa fa-phone" style="width:30px"></i> Phone: +84 0945624684<br>
+        <i class="fa fa-envelope" style="width:30px"> </i> Email: vechuyenbay@mail.com<br>
+        <form action="/content.html" target="_blank">
+            <p> Tên<input class="w3-input w3-padding-16 w3-border" type="text" placeholder="Tên" required
+                    name="Name">
+            </p>
+            <p> Email<input class="w3-input w3-padding-16 w3-border" type="text" placeholder="Email" required
+                    name="Email"></p>
+            <p>Tin nhắn<input class="w3-input w3-padding-16 w3-border" type="text" placeholder="Tin nhắn" required
+                    name="Message"> </p>
+            <p><button class="w3-button w3-black w3-padding-large" type="submit">GỬI</button></p>
+        </form>
+    </div> {% endcomment %}
+
+    
+</div>
+{% endblock main_content %}

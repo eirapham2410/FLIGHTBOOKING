@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xóa Chuyến Bay</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Bạn có chắc chắn muốn xóa chuyến bay này?</h2>
+    <p><strong>{{ flight }}</strong></p>
+    <form action="" method="POST">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Xóa</button>
+      <a href="{% url 'admin_flights' %}" class="btn btn-default">Hủy</a>
+    </form>
+  </div>
+</body>
+</html>

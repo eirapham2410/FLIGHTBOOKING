@@ -1,0 +1,34 @@
+{% extends "app/base.html" %}
+{% load static %}
+
+{% block main_content %}
+<div class="w3-container w3-margin-top" style="max-width:1100px;">
+    <h3>Kết quả tìm kiếm chuyến bay</h3>
+
+    {% if flights %}
+        <div class="w3-row-padding">
+            {% for flight in flights %}
+                <div class="w3-third w3-margin-bottom">
+                    <div class="w3-card w3-white w3-padding">
+                        <h4>{{ flight.departure }} → {{ flight.destination }}</h4>
+                        <p><strong>Ngày bay:</strong> {{ flight.date_of_department|date:"d/m/Y" }}</p>
+                        <p><strong>Giờ bay:</strong> {{ flight.date_of_department|time:"H:i" }}</p>
+                        {% if flight.return_date %}
+                        <p><strong>Ngày về:</strong> {{ flight.return_date|date:"d/m/Y" }}</p>
+                        {% endif %}
+                        {% comment %} <p><strong>Giờ bay:</strong> {{ flight.time_of_department }}</p> {% endcomment %}
+                        <p><strong>Giá vé:</strong> {{ flight.price|floatformat:0 }} VNĐ</p>
+                        <a href="{% url 'book_ticket' %}?flight_id={{ flight.id }}&passenger_count={{ search_params.passenger_count|default:"1" }}" class="btn btn-success">Đặt vé</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="w3-panel w3-pale-red w3-leftbar w3-border-red">
+            <p>Không tìm thấy chuyến bay phù hợp với tiêu chí tìm kiếm.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+

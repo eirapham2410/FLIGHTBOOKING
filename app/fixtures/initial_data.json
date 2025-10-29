@@ -1,0 +1,104 @@
+[
+  {
+    "model": "app.airport",
+    "pk": 1,
+    "fields": {
+      "airport_name": "Sân bay quốc tế Tân Sơn Nhất",
+      "city": "TP. Hồ Chí Minh",
+      "nation": "Việt Nam"
+    }
+  },
+  {
+    "model": "app.airport",
+    "pk": 2,
+    "fields": {
+      "airport_name": "Sân bay quốc tế Nội Bài",
+      "city": "Hà Nội",
+      "nation": "Việt Nam"
+    }
+  },
+  {
+    "model": "app.airport",
+    "pk": 3,
+    "fields": {
+      "airport_name": "Sân bay quốc tế John F. Kennedy",
+      "city": "New York",
+      "nation": "Mỹ"
+    }
+  },
+  {
+    "model": "app.airport",
+    "pk": 4,
+    "fields": {
+      "airport_name": "Sân bay Heathrow",
+      "city": "Luân Đôn",
+      "nation": "Anh"
+    }
+  },
+  {
+    "model": "app.airport",
+    "pk": 5,
+    "fields": {
+      "airport_name": "Sân bay quốc tế Đà Nẵng",
+      "city": "Đà Nẵng",
+      "nation": "Việt Nam"
+    }
+  },
+  {
+    "model": "app.airport",
+    "pk": 6,
+    "fields": {
+      "airport_name": "Sân bay quốc tế Kansai",
+      "city": "Osaka",
+      "nation": "Nhật Bản"
+    }
+  },
+  {
+    "model": "app.airline",
+    "pk": 1,
+    "fields": {
+      "airline_name": "Vietnam Airlines",
+      "nation": "Việt Nam"
+    }
+  },
+  {
+    "model": "app.airline",
+    "pk": 2,
+    "fields": {
+      "airline_name": "Vietjet Air",
+      "nation": "Việt Nam"
+    }
+  },
+  {
+    "model": "app.airline",
+    "pk": 3,
+    "fields": {
+      "airline_name": "Bamboo Airways",
+      "nation": "Việt Nam"
+    }
+  },
+  {
+    "model": "app.airline",
+    "pk": 4,
+    "fields": {
+      "airline_name": "AirAsia",
+      "nation": "Malaysia"
+    }
+  },
+  {
+    "model": "app.airline",
+    "pk": 5,
+    "fields": {
+      "airline_name": "Japan Airlines",
+      "nation": "Nhật Bản"
+    }
+  },
+  {
+    "model": "app.airline",
+    "pk": 6,
+    "fields": {
+      "airline_name": "American Airlines",
+      "nation": "Mỹ"
+    }
+  }
+]

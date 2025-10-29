@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm Chuyến Bay Mới</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <style>
+        body {
+            padding-top: 20px;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .alert {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Thêm Chuyến Bay Mới</h2>
+    <form method="POST" action="{% url 'add_flight' %}">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="departure">Điểm khởi hành:</label>
+            <select class="form-control" name="departure" required>
+                <option value="">-- Chọn sân bay --</option>
+                {% for airport in airports %}
+                    <option value="{{ airport.id }}">{{ airport.airport_name }} ({{ airport.city }}, {{ airport.nation }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="destination">Điểm đến:</label>
+            <select class="form-control" name="destination" required>
+                <option value="">-- Chọn sân bay --</option>
+                {% for airport in airports %}
+                    <option value="{{ airport.id }}">{{ airport.airport_name }} ({{ airport.city }}, {{ airport.nation }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="date_of_department">Ngày đi:</label>
+            <input type="datetime-local" class="form-control" id="date_of_department" name="date_of_department" required>
+        </div>
+        <div class="form-group">
+            <label for="airline">Hãng hàng không:</label>
+            <select class="form-control" name="airline" required>
+                <option value="">-- Chọn hãng --</option>
+                {% for airline in airlines %}
+                    <option value="{{ airline.id }}">{{ airline.airline_name }} ({{ airline.nation }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="business_seat_count">Số ghế thương gia:</label>
+            <input type="number" class="form-control" id="business_seat_count" name="business_seat_count" required>
+        </div>
+        <div class="form-group">
+            <label for="economy_seat_count">Số ghế hạng thường:</label>
+            <input type="number" class="form-control" id="economy_seat_count" name="economy_seat_count" required>
+        </div>
+        <div class="form-group">
+            <label for="price">Giá:</label>
+            <input type="number" step="0.01" class="form-control" id="price" name="price" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Thêm chuyến bay</button>
+    </form>
+    
+    {% if messages %}
+        <div class="alert alert-success">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

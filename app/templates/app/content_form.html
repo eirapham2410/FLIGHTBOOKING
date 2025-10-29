@@ -1,0 +1,39 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>{% if content %}Chỉnh sửa{% else %}Thêm{% endif %} Bài viết</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+<body>
+<div class="container">
+  <h2>{% if content %}Chỉnh sửa{% else %}Thêm{% endif %} Bài viết</h2>
+  <form action="{% if content %}{% url 'edit_content' content.id %}{% else %}{% url 'add_content' %}{% endif %}" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="tieude">Tên tiêu đề:</label>
+      <input type="text" class="form-control" id="tieude" name="tieude" value="{% if content %}{{ content.title }}{% endif %}" required>
+    </div>
+    <div class="form-group">
+      <label for="noidung">Nội dung:</label>
+      <textarea class="form-control" rows="5" id="noidung" name="noidung" required>{% if content %}{{ content.content }}{% endif %}</textarea>
+    </div>
+    <div class="form-group">
+      <label for="hinhanh">Hình ảnh:</label>
+      <input type="file" class="form-control" id="hinhanh" name="hinhanh" {% if not content %}required{% endif %}>
+      {% if content and content.image %}
+        <img src="{{ content.image.url }}" alt="{{ content.title }}" width="100">
+      {% endif %}
+    </div>
+    <button type="submit" class="btn btn-primary">{% if content %}Cập nhật{% else %}Thêm{% endif %}</button>
+  </form>
+</div>
+</body>
+</html>
+
+

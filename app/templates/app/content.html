@@ -1,0 +1,33 @@
+{% extends "app/base.html" %}
+{% load static %}
+
+{% block content_template %}
+<div class="container mt-5">
+    <div class="container-fluid p-5 bg-dark p-3 text-white text-center">
+        <h1> Thông tin vé chuyến bay </h1>
+    </div>
+    
+    
+    <!--Ảnh content -->
+    <div class="container mt-5">
+        <div class="row">
+            <!-- Thông tin ảnh 1  -->
+            {% for content in contents %}
+            <div class="col-sm-6">
+                <div>
+                    <h3>{{content.title}}</h3>
+                    <div class="w3-display-container">
+                        <img src="{{ content.image.url }}" alt="{{ content.title }}" style="width:500px; height:300px">
+                        <span class="w3-display-bottomleft w3-padding"></span>
+                    </div>
+                    <P>{{content.content}}</P>
+                </div>
+            </div>
+            {% endfor %}
+            
+        </div>
+    </div>
+    
+
+</div>
+{% endblock content_template %}

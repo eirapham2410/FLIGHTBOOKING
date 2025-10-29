@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý Chuyến Bay</title>
+  
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  
+  <!-- Bootstrap JS -->
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  
+  <!-- Custom Styles -->
+  <style>
+    .row.content {
+      min-height: 550px; /* Đặt chiều cao tối thiểu cho khu vực nội dung */
+    }
+    .sidenav {
+      background-color: #f1f1f1;
+      height: 100%;
+    }
+    @media screen and (max-width: 767px) {
+      .row.content {
+        height: auto; /* Điều chỉnh chiều cao trên màn hình nhỏ hơn */
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar cho di động -->
+<nav class="navbar navbar-inverse visible-xs">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>                        
+      </button>
+      <a class="navbar-brand" href="#">Logo</a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="nav navbar-nav">
+        <li class="active"><a href="#">Dashboard</a></li>
+        <li><a href="#">Quản lý chuyến bay</a></li>
+        <li><a href="#">Quản lý sân bay</a></li>
+        <li><a href="#">Quản lý hãng hàng không</a></li>
+        <li><a href="#">Quản lý bài viết</a></li>
+        <li><a href="#">Quản lý vé</a></li>
+        <li><a href="#">Thống kê</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Khu vực chính -->
+<div class="container-fluid">
+  <div class="row content">
+    
+    <!-- Sidebar -->
+    <div class="col-sm-3 sidenav hidden-xs">
+      <h2>Logo</h2>
+      <ul class="nav nav-pills nav-stacked">
+        <li class="active"><a href="#section1">Dashboard</a></li>
+        <li><a href="{% url 'admin_flight' %}">Quản lý chuyến bay</a></li>
+        <li><a href="{% url 'admin_airport' %}">Quản lý sân bay</a></li>
+        <li><a href="{% url 'admin_airline' %}">Quản lý hãng hàng không</a></li>
+        <li><a href="{% url 'admin_contents' %}">Quản lý bài viết</a></li>
+        <li><a href="{% url 'admin_ticket' %}">Quản lý vé</a></li>
+        <li><a href="#section7">Thống kê</a></li>
+      </ul>
+    </div>
+    
+    <!-- Khu vực Nội dung Chính -->
+    <div class="col-sm-9">
+      <h3>Quản lý Chuyến Bay</h3>
+      <button type="button" class="btn btn-info" data-toggle="modal" data-target="#myModal">Thêm mới</button>
+	
+	  	<!-- Modal -->
+	  	<div class="modal fade" id="myModal" role="dialog">
+	    	<div class="modal-dialog">
+	    
+	     	 <!-- Modal content-->
+	     	 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý Chuyến Bay</title>
+  
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  
+  <!-- Bootstrap JS -->
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  
+  <!-- Custom Styles -->
+  <style>
+    .row.content {
+      min-height: 550px; /* Đặt chiều cao tối thiểu cho khu vực nội dung */
+    }
+    .sidenav {
+      background-color: #f1f1f1;
+      height: 100%;
+    }
+    @media screen and (max-width: 767px) {
+      .row.content {
+        height: auto; /* Điều chỉnh chiều cao trên màn hình nhỏ hơn */
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar cho di động -->
+<nav class="navbar navbar-inverse visible-xs">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>                        
+      </button>
+      <a class="navbar-brand" href="#">Logo</a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="nav navbar-nav">
+        <li class="active"><a href="#">Dashboard</a></li>
+        <li><a href="#">Quản lý chuyến bay</a></li>
+        <li><a href="#">Quản lý sân bay</a></li>
+        <li><a href="#">Quản lý hãng hàng không</a></li>
+        <li><a href="#">Quản lý bài viết</a></li>
+        <li><a href="#">Quản lý vé</a></li>
+        <li><a href="#">Thống kê</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Khu vực chính -->
+<div class="container-fluid">
+  <div class="row content">
+    
+    <!-- Sidebar -->
+    <div class="col-sm-3 sidenav hidden-xs">
+      <h2>Logo</h2>
+      <ul class="nav nav-pills nav-stacked">
+        <li class="active"><a href="#section1">Dashboard</a></li>
+        <li><a href="{% url 'admin_flights' %}">Quản lý chuyến bay</a></li>
+        <li><a href="{% url 'admin_airport' %}">Quản lý sân bay</a></li>
+        <li><a href="{% url 'admin_airline' %}">Quản lý hãng hàng không</a></li>
+        <li><a href="{% url 'admin_contents' %}">Quản lý bài viết</a></li>
+        <li><a href="{% url 'admin_ticket' %}">Quản lý vé</a></li>
+        <li><a href="#section7">Thống kê</a></li>
+      </ul>
+    </div>
+    
+    <!-- Khu vực Nội dung Chính -->
+    <div class="col-sm-9">
+      <h3>Quản lý Chuyến Bay</h3>
+      <button type="button" class="btn btn-info" data-toggle="modal" data-target="#myModal">Thêm mới</button>
+	
+	  	<!-- Modal -->
+	  	<div class="modal fade" id="myModal" role="dialog">
+	    	<div class="modal-dialog">
+	    
+	     	 <!-- Modal content-->
+	     	 <div class="container">
+                <h2>Sửa Chuyến Bay</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="date_of_department">Ngày đi:</label>
+                        <input type="datetime-local" class="form-control" id="date_of_department" name="date_of_department" value="{{ flight.date_of_department|date:'Y-m-d\\TH:i' }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="return_date">Ngày về:</label>
+                        <input type="datetime-local" class="form-control" id="return_date" name="return_date" value="{{ flight.return_date|date:'Y-m-d\\TH:i' }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="departure">Từ:</label>
+                        <input type="text" class="form-control" id="departure" name="departure" value="{{ flight.departure }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Đến:</label>
+                        <input type="text" class="form-control" id="destination" name="destination" value="{{ flight.destination }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="airline">Hãng bay:</label>
+                        <input type="text" class="form-control" id="airline" name="airline" value="{{ flight.airline }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Số ghế:</label>
+                        <input type="number" class="form-control" id="quantity" name="quantity" min="1" value="{{ flight.quantity }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Giá vé:</label>
+                        <input type="number" class="form-control" id="price" name="price" min="500000" step="100000" value="{{ flight.price }}" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                </form>
+            </div>
+            
+	       
+	    	</div>
+	 	 </div>
+      <table class="table table-hover table-bordered">
+        <thead>
+          <tr>
+            <th>Ngày đi</th>
+            <th>Ngày về</th>
+            <th>Từ</th>
+            <th>Đến</th>
+            <th>Hãng bay</th>
+            <th>Số ghế</th>
+            <th>Giá vé</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for flight in flights %}
+          <tr>
+            <td>{{ flight.date_of_department }}</td>
+            <td>{{ flight.return_date }}</td>
+            <td>{{ flight.departure }}</td>
+            <td>{{ flight.destination }}</td>
+            <td>{{ flight.airline }}</td>
+            <td>{{ flight.quantity }}</td>
+            <td>{{ flight.price }}</td>
+            <td>
+              <a class='btn btn-primary btn-sm' href="{% url 'load_flight' flight.id %}">Sửa</a>
+              <a class='btn btn-danger btn-sm' href="{% url 'delete_flight' flight.id %}">Xóa</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4">Không có chuyến bay nào.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div> <!-- Kết thúc Khu vực Nội dung Chính -->
+    
+  </div> <!-- Kết thúc hàng nội dung -->
+</div> <!-- Kết thúc container fluid -->
+
+</body>
+</html>
+
+	       
+	    	</div>
+	 	 </div>
+      <table class="table table-hover table-bordered">
+        <thead>
+          <tr>
+            <th>Ngày đi</th>
+            <th>Ngày về</th>
+            <th>Từ</th>
+            <th>Đến</th>
+            <th>Hãng bay</th>
+            <th>Số ghế</th>
+            <th>Giá vé</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for flight in flights %}
+          <tr>
+            <td>{{ flight.date_of_department }}</td>
+            <td>{{ flight.return_date }}</td>
+            <td>{{ flight.departure }}</td>
+            <td>{{ flight.destination }}</td>
+            <td>{{ flight.airline }}</td>
+            <td>{{ flight.quantity }}</td>
+            <td>{{ flight.price }}</td>
+            <td>
+              <a class='btn btn-primary btn-sm' href="{% url 'load_flight' flight.id %}">Sửa</a>
+              <a class='btn btn-danger btn-sm' href="{% url 'delete_flight' flight.id %}">Xóa</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4">Không có chuyến bay nào.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div> <!-- Kết thúc Khu vực Nội dung Chính -->
+    
+  </div> <!-- Kết thúc hàng nội dung -->
+</div> <!-- Kết thúc container fluid -->
+
+</body>
+</html>

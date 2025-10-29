@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if airline %}Chỉnh sửa{% else %}Thêm{% endif %} Hãng Hàng Không</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container">
+    <h2>{% if airline %}Chỉnh sửa{% else %}Thêm{% endif %} Hãng Hàng Không</h2>
+    <form action="" method="POST">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="airline_name">Tên hãng hàng không:</label>
+        <input type="text" class="form-control" id="airline_name" name="airline_name" value="{{ airline.airline_name }}" required>
+      </div>
+      <div class="form-group">
+        <label for="nation">Quốc gia:</label>
+        <input type="text" class="form-control" id="nation" name="nation" value="{{ airline.nation }}" required>
+      </div>
+      <button type="submit" class="btn btn-success">Lưu</button>
+      <a href="{% url 'admin_airlines' %}" class="btn btn-default">Hủy</a>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<style>
+    .boarding-pass {
+        width: 600px;
+        margin: 30px auto;
+        padding: 20px;
+        border: 2px solid #ccc;
+        border-radius: 10px;
+        font-family: 'Arial', sans-serif;
+        background: #f7faff;
+        position: relative;
+    }
+    .boarding-pass h2 {
+        text-align: center;
+        color: #014fa2;
+    }
+    .flight-info, .passenger-info {
+        margin: 10px 0;
+    }
+    .flight-info div, .passenger-info div {
+        margin-bottom: 5px;
+    }
+    .qr-code {
+        margin-top: 20px;
+        text-align: center;
+    }
+</style>
+
+<div class="boarding-pass">
+    <h2>✈️ {{ ticket.airline }}</h2>
+
+    <div class="flight-info">
+        <div><strong>Chuyến bay:</strong> {{ ticket.flight.id }}</div>
+        <div><strong>Ngày bay:</strong> {{ ticket.flight.date_of_department|date:"d/m/Y" }}</div>
+        <div><strong>Giờ khởi hành:</strong> {{ ticket.flight.date_of_department|time:"H:i" }}</div>
+        <div><strong>Nơi đi:</strong> {{ ticket.flight.departure }}</div>
+        <div><strong>Nơi đến:</strong> {{ ticket.flight.destination }}</div>
+    </div>
+
+    <div class="passenger-info">
+        <div><strong>Hành khách:</strong> {{ ticket.customer_name }}</div>
+        <div><strong>Hạng:</strong> {{ ticket.get_seat_class_display }}</div>
+        <div><strong>Ghế:</strong> {{ ticket.seat.seat_number }}</div>
+    </div>
+
+    <div class="qr-code">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=VÉ {{ ticket.id }}-{{ ticket.customer_name|urlencode }}" alt="QR Code">
+    </div>
+</div>

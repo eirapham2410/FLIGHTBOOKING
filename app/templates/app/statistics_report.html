@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thống kê doanh thu</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <style>
+    .row.content {height: 550px}
+    .sidenav {
+      background-color: #f1f1f1;
+      height: 100%;
+    }
+    @media screen and (max-width: 767px) {
+      .row.content {height: auto;}
+    }
+  </style>
+</head>
+<body>
+<div class="container-fluid">
+  <div class="row content">
+    <div class="col-sm-3 sidenav hidden-xs" style="height: 68.5%;">
+      <h2>Logo</h2>
+      <ul class="nav nav-pills nav-stacked">
+        <li><a href="{% url 'admin_home' %}">Dashboard</a></li>
+        <li><a href="{% url 'admin_flights' %}">Quản lý chuyến bay</a></li>
+        <li><a href="{% url 'admin_airports' %}">Quản lý sân bay</a></li>
+        <li><a href="{% url 'admin_airlines' %}">Quản lý hãng hàng không</a></li>
+        <li><a href="{% url 'admin_contents' %}">Quản lý bài viết</a></li>
+        <li><a href="{% url 'admin_ticket' %}">Quản lý vé</a></li>
+        <li class="active"><a href="{% url 'statistics_report' %}">Thống kê</a></li>
+      </ul>
+    </div>
+
+    <div class="col-sm-9">
+      <h2>Báo cáo Thống kê</h2>
+
+      <form method="get" class="form-inline">
+        <div class="form-group">
+          <label for="start_date">Từ ngày:</label>
+          <input type="date" name="start_date" class="form-control" value="{{ request.GET.start_date }}">
+        </div>
+        <div class="form-group">
+          <label for="end_date">Đến ngày:</label>
+          <input type="date" name="end_date" class="form-control" value="{{ request.GET.end_date }}">
+        </div>
+        <div class="form-group">
+          <label for="query">Tìm kiếm:</label>
+          <input type="text" name="keyword" class="form-control" placeholder="Tên khách, hãng, điểm đến..." value="{{ request.GET.query }}">
+        </div>
+        <button type="submit" class="btn btn-primary">Lọc</button>
+        <a href="{% url 'export_excel' %}?start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}&query={{ request.GET.query }}" class="btn btn-success">Xuất Excel</a>
+      </form>
+
+      <hr>
+
+      <h3>Kết quả thống kê</h3>
+      <div class="panel panel-default">
+        <div class="panel-heading">Tổng doanh thu</div>
+        <div class="panel-body">
+          <p>{{ total_revenue|floatformat:0 }} VNĐ</p>
+        </div>
+      </div>
+
+      <div class="panel panel-default">
+        <div class="panel-heading">Doanh thu theo hãng hàng không</div>
+        <div class="panel-body">
+          <ul>
+            {% for airline in revenue_by_airline %}
+              <li>{{ airline.airline }}: {{ airline.total_revenue|floatformat:0 }} VNĐ</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel panel-default">
+        <div class="panel-heading">Doanh thu theo điểm đến</div>
+        <div class="panel-body">
+          <ul>
+            {% for destination in revenue_by_destination %}
+              <li>{{ destination.flight__destination__city }}: {{ destination.total_revenue|floatformat:0 }} VNĐ</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel panel-default">
+        <div class="panel-heading">Thống kê theo ngày</div>
+        <div class="panel-body">
+          <ul>
+            {% for daily in daily_revenue %}
+              <li>Ngày: {{ daily.date }} - Số vé: {{ daily.ticket_count }} - Tổng doanh thu: {{ daily.total_revenue|floatformat:0 }} VNĐ</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{% extends "app/base.html" %}
+{% load static %}
+
+{% block ticket_template %}
+<style>
+    table th, table td {
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    table th:nth-child(1), table td:nth-child(1) { width: 100px; }  /* Hành khách */
+    table th:nth-child(2), table td:nth-child(2) { width: 150px; }  /* Chuyến bay */
+    table th:nth-child(3), table td:nth-child(3) { width: 80px; }   /* Ghế */
+    table th:nth-child(4), table td:nth-child(4) { width: 130px; }  /* Hạng */
+    table th:nth-child(5), table td:nth-child(5) { width: 100px; }  /* Giá */
+    table th:nth-child(6), table td:nth-child(6) { width: 100px; }  /* Ngày bay */
+    table th:nth-child(7), table td:nth-child(7) { width: 80px; }   /* Giờ bay */
+    table th:nth-child(8), table td:nth-child(8) { width: 180px; }  /* Hành động */
+
+    .btn-sm {
+        padding: 3px 8px;
+        font-size: 0.85rem;
+    }
+</style>
+
+<div class="container mt-5">
+    <!-- Tiêu đề màu đen -->
+    <h2 class="mb-4 text-dark">Vé của bạn</h2>
+
+    {% if tickets %}
+    <table class="table table-bordered table-hover text-center">
+        <thead class="thead-dark">
+            <tr>
+                <th>Hành khách</th>
+                <th>Chuyến bay</th>
+                <th>Ghế</th>
+                <th>Hạng</th>
+                <th>Giá</th>
+                <th>Ngày bay</th>
+                <th>Giờ bay</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket.customer_name }}</td>
+                <td>{{ ticket.flight.departure }} → {{ ticket.flight.destination }}</td>
+                <td>{{ ticket.seat.seat_number }}</td>
+                <td>{{ ticket.get_seat_class_display }}</td>
+                <td>{{ ticket.price|floatformat:0 }}₫</td>
+                <td>{{ ticket.flight.date_of_department|date:"d/m/Y" }}</td>
+                <td>{{ ticket.flight.date_of_department|date:"H:i" }}</td>
+                <td>
+                    <a href="{% url 'view_ticket' ticket.id %}" class="btn btn-info btn-sm mb-1">Xem</a>
+                    {% comment %} <a href="{% url 'generate_ticket_pdf' ticket.id %}" class="btn btn-primary btn-sm mb-1">Tải PDF</a> {% endcomment %}
+                    <a href="{% url 'cancel_ticket' ticket.id %}" class="btn btn-danger btn-sm mb-1"
+                       onclick="return confirm('Bạn có chắc muốn hủy vé này không?');">Hủy</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info">Bạn chưa đặt vé nào.</div>
+    {% endif %}
+</div>
+{% endblock ticket_template %}
